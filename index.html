@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>Social Desk — planner & requests</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131c;--panel:#171b26;--panel2:#1d2230;--line:#2b3040;--text:#f2f4fa;--muted:#9299aa;--purple:#a98bff;--green:#73dfb0;--orange:#ffc37a;--red:#ff8c9b;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}aside{border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;gap:30px;background:#12151f}.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-weight:750;font-size:17px;letter-spacing:-.3px}.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#b99eff,#7559dd);display:grid;place-items:center;color:#161323;font-size:18px}.eyebrow{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;padding:0 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;border-radius:9px;padding:11px 12px;color:#aab0bf;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#24283a;color:white}.nav .icon{width:18px;text-align:center;color:var(--purple)}.side-note{margin-top:auto;border:1px solid var(--line);background:var(--panel);padding:13px;border-radius:12px;color:var(--muted);font-size:12px}.side-note strong{display:block;color:var(--green);font-size:12px;margin-bottom:5px}.main{min-width:0;padding:27px clamp(18px,4vw,54px) 48px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:12px}.avatar{width:35px;height:35px;border-radius:50%;background:#342c54;color:#d9ceff;display:grid;place-items:center;font-weight:700}.page{display:none}.page.active{display:block}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}.heading h1{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-1px;margin:0 0 7px}.heading p{margin:0;color:var(--muted)}.btn{border:1px solid var(--line);background:var(--panel2);padding:10px 15px;border-radius:9px;font-weight:650}.btn:hover{border-color:#656d83}.btn.primary{border:0;background:var(--purple);color:#171324}.btn.small{padding:6px 9px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:27px;font-weight:720;letter-spacing:-.7px;margin-top:8px}.stat-hint{font-size:12px;color:var(--green);margin-top:4px}.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:17px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.card-head h2{font-size:16px;margin:0}.subtle{font-size:12px;color:var(--muted)}.post-list,.request-list{display:grid;gap:10px}.post{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.post:last-child{border-bottom:0}.datebox{background:#252a39;border-radius:9px;text-align:center;padding:5px 3px;color:var(--muted);font-size:10px;text-transform:uppercase}.datebox b{display:block;color:white;font-size:16px}.post-title{font-weight:620;font-size:13px;overflow-wrap:anywhere}.post-meta{font-size:11px;color:var(--muted);margin-top:3px}.platform{font-size:11px;color:#d4c8ff;background:#302943;border-radius:20px;padding:4px 8px;white-space:nowrap}.empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:13px}.progress-wrap{display:grid;gap:15px}.progress-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bar{height:7px;background:#2c3140;border-radius:6px;overflow:hidden}.bar span{display:block;height:100%;border-radius:6px;background:var(--purple)}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:620px}.table th{text-align:left;color:var(--muted);font-weight:550;font-size:12px;padding:12px 10px;border-bottom:1px solid var(--line)}.table td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}.table tr:last-child td{border-bottom:0}.status{border:0;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:650;background:#303342;color:#ddd}.status.pending{color:var(--orange);background:#3a3024}.status.in-progress{color:#a9c7ff;background:#252e42}.status.completed{color:var(--green);background:#20372f}.delete{border:0;background:none;color:var(--muted);font-size:17px}.delete:hover{color:var(--red)}.toolbar{display:flex;gap:10px;align-items:center}.toolbar input,.toolbar select,.field input,.field select,.field textarea{width:100%;background:#11141d;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 11px;outline:none}.toolbar input{max-width:230px}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:var(--purple)}.field{display:grid;gap:6px;font-size:12px;color:#bbc0cd}.field textarea{resize:vertical;min-height:72px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.form-card{margin-bottom:18px}.form-card[hidden]{display:none}.table select{background:#11141d;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px;font-size:11px}.toast{position:fixed;right:22px;bottom:22px;background:#252a39;border:1px solid #444b60;color:white;padding:11px 15px;border-radius:10px;box-shadow:0 10px 30px #0006;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.footer-note{margin-top:18px;color:var(--muted);font-size:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:900px){.app{grid-template-columns:76px minmax(0,1fr)}aside{padding:22px 10px}.brand{padding:0 10px}.brand-name,.eyebrow,.nav .label,.side-note{display:none}.nav button{justify-content:center;padding:12px 6px}.nav .icon{font-size:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+    @media(max-width:560px){.app{display:block}aside{position:sticky;top:0;z-index:5;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-direction:row;align-items:center;justify-content:space-between}.brand{padding:0}.nav{display:flex;gap:2px}.nav button{width:42px;height:42px}.main{padding:20px 14px 36px}.topbar{margin-bottom:24px}.topright .crumb{display:none}.heading{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.toolbar{width:100%}.toolbar input{max-width:none}.toolbar .btn{white-space:nowrap}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand"><div class="brand-mark">S</div><span class="brand-name">Social Desk</span></div>
+      <div class="eyebrow">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-page="overview"><span class="icon">▦</span><span class="label">Overview</span></button>
+        <button data-page="planner"><span class="icon">▣</span><span class="label">Content planner</span></button>
+        <button data-page="requests"><span class="icon">☷</span><span class="label">Service requests</span></button>
+      </nav>
+      <div class="side-note"><strong>Private by default</strong>Your entries stay in this browser on this device. Nothing is sent to a server.</div>
+    </aside>
+    <main class="main">
+      <div class="topbar"><div class="crumb">Workspace <span aria-hidden="true">/</span> <span id="breadcrumb">Overview</span></div><div class="topright"><span class="crumb">Local workspace</span><div class="avatar" aria-label="Social Desk">SD</div></div></div>
+      <section id="overview" class="page active" aria-labelledby="overview-title">
+        <div class="heading"><div><h1 id="overview-title">Good work starts with a plan.</h1><p>Your social content and client requests, in one simple workspace.</p></div><button class="btn primary" data-go="planner">＋ New post</button></div>
+        <div class="stats">
+          <article class="card"><div class="stat-label">Planned posts</div><div id="stat-posts" class="stat-value">0</div><div class="stat-hint">In your content planner</div></article>
+          <article class="card"><div class="stat-label">Requests in progress</div><div id="stat-progress" class="stat-value">0</div><div class="stat-hint">Manually tracked</div></article>
+          <article class="card"><div class="stat-label">Open requests</div><div id="stat-open" class="stat-value">0</div><div class="stat-hint">Pending or in progress</div></article>
+          <article class="card"><div class="stat-label">Completed requests</div><div id="stat-completed" class="stat-value">0</div><div class="stat-hint">All-time in this browser</div></article>
+        </div>
+        <div class="grid2">
+          <article class="card"><div class="card-head"><h2>Upcoming content</h2><button class="btn small" data-go="planner">View planner →</button></div><div id="overview-posts" class="post-list"></div></article>
+          <article class="card"><div class="card-head"><h2>Request overview</h2><span class="subtle">by status</span></div><div id="request-progress" class="progress-wrap"></div></article>
+        </div>
+      </section>
+      <section id="planner" class="page" aria-labelledby="planner-title">
+        <div class="heading"><div><h1 id="planner-title">Content planner</h1><p>Draft a schedule for your next posts.</p></div><button id="show-post-form" class="btn primary">＋ Add post</button></div>
+        <article id="post-form-card" class="card form-card" hidden>
+          <div class="card-head"><h2>Plan a post</h2><span class="subtle">Saved only in this browser</span></div>
+          <form id="post-form"><div class="form-grid">
+            <label class="field wide">Post idea<input name="title" maxlength="120" placeholder="e.g. Behind the scenes: how we make it" required></label>
+            <label class="field">Platform<select name="platform"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>LinkedIn</option><option>YouTube</option><option>Other</option></select></label>
+            <label class="field">Publish date<input name="date" type="date" required></label>
+            <label class="field wide">Notes (optional)<textarea name="notes" maxlength="500" placeholder="Caption, assets to prepare, or reminders"></textarea></label>
+          </div><div class="form-actions"><button type="button" class="btn" id="cancel-post">Cancel</button><button class="btn primary" type="submit">Save post</button></div></form>
+        </article>
+        <article class="card"><div class="card-head"><h2>Scheduled posts</h2><span id="post-count" class="subtle">0 posts</span></div><div id="planner-posts" class="post-list"></div></article>
+        <p class="footer-note">This is a planning tool only; it does not publish to social platforms.</p>
+      </section>
+      <section id="requests" class="page" aria-labelledby="requests-title">
+        <div class="heading"><div><h1 id="requests-title">Service requests</h1><p>Keep a simple record of legitimate client work and its progress.</p></div><button id="show-request-form" class="btn primary">＋ New request</button></div>
+        <article id="request-form-card" class="card form-card" hidden>
+          <div class="card-head"><h2>New request</h2><span class="subtle">Manual tracking, no payments</span></div>
+          <form id="request-form"><div class="form-grid">
+            <label class="field">Client / contact<input name="client" maxlength="80" placeholder="Client name" required></label>
+            <label class="field">Service<input name="service" maxlength="100" placeholder="e.g. Monthly content package" required></label>
+            <label class="field">Quantity / scope<input name="quantity" maxlength="60" placeholder="e.g. 8 posts" required></label>
+            <label class="field">Status<select name="status"><option value="pending">Pending</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select></label>
+          </div><div class="form-actions"><button type="button" class="btn" id="cancel-request">Cancel</button><button class="btn primary" type="submit">Save request</button></div></form>
+        </article>
+        <article class="card"><div class="card-head"><h2>Request tracker</h2><div class="toolbar"><label class="sr-only" for="request-search">Search requests</label><input id="request-search" type="search" placeholder="Search requests..."><label class="sr-only" for="status-filter">Filter by status</label><select id="status-filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select></div></div>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Client</th><th>Service</th><th>Scope</th><th>Status</th><th>Added</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="request-rows"></tbody></table></div><div id="request-empty" class="empty">No requests yet. Add one to start tracking.</div>
+        </article>
+        <p class="footer-note">Do not enter sensitive personal information. Data is stored in this browser and is not synced or backed up.</p>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const STORAGE_KEY = 'social-desk-v1';
+      const defaults = { posts: [], requests: [] };
+      let state;
+      try { state = { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+      catch { state = { ...defaults }; }
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { notify('Could not save: browser storage is unavailable or full.'); } render(); };
+      const notify = message => { const toast = document.querySelector('#toast'); toast.textContent = message; toast.classList.add('show'); window.clearTimeout(notify.timer); notify.timer = window.setTimeout(() => toast.classList.remove('show'), 2600); };
+      const dateLabel = raw => { const date = new Date(`${raw}T12:00:00`); return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+      const sortedPosts = () => [...state.posts].sort((a,b) => a.date.localeCompare(b.date));
+      const postMarkup = post => `<div class="post"><div class="datebox"><b>${escapeHtml(new Date(`${post.date}T12:00:00`).getDate() || '—')}</b>${escapeHtml(new Date(`${post.date}T12:00:00`).toLocaleDateString(undefined,{month:'short'}))}</div><div><div class="post-title">${escapeHtml(post.title)}</div><div class="post-meta">${escapeHtml(post.notes || 'No notes')}</div></div><span class="platform">${escapeHtml(post.platform)}</span></div>`;
+      const statusText = status => ({pending:'Pending','in-progress':'In progress',completed:'Completed'}[status] || 'Pending');
+      function render() {
+        const posts = sortedPosts();
+        const requests = state.requests;
+        document.querySelector('#stat-posts').textContent = posts.length;
+        document.querySelector('#stat-progress').textContent = requests.filter(r => r.status === 'in-progress').length;
+        document.querySelector('#stat-open').textContent = requests.filter(r => r.status !== 'completed').length;
+        document.querySelector('#stat-completed').textContent = requests.filter(r => r.status === 'completed').length;
+        const upcoming = posts.slice(0,5);
+        document.querySelector('#overview-posts').innerHTML = upcoming.length ? upcoming.map(postMarkup).join('') : '<div class="empty">No posts planned yet. Add your first idea.</div>';
+        document.querySelector('#planner-posts').innerHTML = posts.length ? posts.map(postMarkup).join('') : '<div class="empty">Your planner is clear. Add an idea and pick a date.</div>';
+        document.querySelector('#post-count').textContent = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
+        const total = requests.length || 1;
+        document.querySelector('#request-progress').innerHTML = ['pending','in-progress','completed'].map(status => { const count = requests.filter(r => r.status === status).length; const width = Math.round(count / total * 100); return `<div><div class="progress-row"><span>${statusText(status)}</span><span>${count}</span></div><div class="bar"><span style="width:${width}%"></span></div></div>`; }).join('');
+        const term = document.querySelector('#request-search').value.trim().toLowerCase();
+        const filter = document.querySelector('#status-filter').value;
+        const visible = [...requests].reverse().filter(r => (filter === 'all' || r.status === filter) && `${r.client} ${r.service} ${r.quantity}`.toLowerCase().includes(term));
+        document.querySelector('#request-rows').innerHTML = visible.map(r => `<tr><td><strong>${escapeHtml(r.client)}</strong></td><td>${escapeHtml(r.service)}</td><td>${escapeHtml(r.quantity)}</td><td><select class="status ${escapeHtml(r.status)}" data-status-id="${escapeHtml(r.id)}" aria-label="Status for ${escapeHtml(r.client)}">${['pending','in-progress','completed'].map(s => `<option value="${s}" ${s === r.status ? 'selected' : ''}>${statusText(s)}</option>`).join('')}</select></td><td>${escapeHtml(dateLabel(r.created))}</td><td><button class="delete" data-delete-id="${escapeHtml(r.id)}" aria-label="Delete request for ${escapeHtml(r.client)}">×</button></td></tr>`).join('');
+        document.querySelector('#request-empty').hidden = visible.length > 0;
+      }
+      function navigate(page) {
+        document.querySelectorAll('.page').forEach(section => section.classList.toggle('active', section.id === page));
+        document.querySelectorAll('.nav button').forEach(button => button.classList.toggle('active', button.dataset.page === page));
+        document.querySelector('#breadcrumb').textContent = ({overview:'Overview',planner:'Content planner',requests:'Service requests'})[page] || 'Overview';
+      }
+      document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', () => navigate(button.dataset.page)));
+      document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => navigate(button.dataset.go)));
+      const postCard = document.querySelector('#post-form-card');
+      document.querySelector('#show-post-form').addEventListener('click', () => { postCard.hidden = !postCard.hidden; if (!postCard.hidden) postCard.querySelector('[name="title"]').focus(); });
+      document.querySelector('#cancel-post').addEventListener('click', () => { postCard.hidden = true; });
+      document.querySelector('#post-form').addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.currentTarget); state.posts.push({ id: crypto.randomUUID(), title: data.get('title').trim(), platform: data.get('platform'), date: data.get('date'), notes: data.get('notes').trim() }); event.currentTarget.reset(); postCard.hidden = true; save(); notify('Post added to your planner.'); });
+      const requestCard = document.querySelector('#request-form-card');
+      document.querySelector('#show-request-form').addEventListener('click', () => { requestCard.hidden = !requestCard.hidden; if (!requestCard.hidden) requestCard.querySelector('[name="client"]').focus(); });
+      document.querySelector('#cancel-request').addEventListener('click', () => { requestCard.hidden = true; });
+      document.querySelector('#request-form').addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.currentTarget); state.requests.push({ id: crypto.randomUUID(), client: data.get('client').trim(), service: data.get('service').trim(), quantity: data.get('quantity').trim(), status: data.get('status'), created: new Date().toISOString().slice(0,10) }); event.currentTarget.reset(); requestCard.hidden = true; save(); notify('Request added.'); });
+      document.querySelector('#request-search').addEventListener('input', render);
+      document.querySelector('#status-filter').addEventListener('change', render);
+      document.querySelector('#request-rows').addEventListener('change', event => { const id = event.target.dataset.statusId; if (!id) return; const request = state.requests.find(item => item.id === id); if (request) { request.status = event.target.value; save(); notify('Request status updated.'); } });
+      document.querySelector('#request-rows').addEventListener('click', event => { const id = event.target.dataset.deleteId; if (!id) return; state.requests = state.requests.filter(item => item.id !== id); save(); notify('Request deleted.'); });
+      render();
+    })();
+  </script>
+</body>
+</html>
